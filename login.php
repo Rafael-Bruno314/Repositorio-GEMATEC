@@ -25,10 +25,12 @@
         $erro[] = "Preencha sua <strong>senha</strong> corretamente.";
 
         if(count($erro) == 0){
-          $sql = "SELECT senha as senha, id_user as valor 
-            FROM administradores 
-            WHERE email = '$_SESSION[email]'";
-          $que = $mysqli->query($sql) or die($mysqli->error);
+          $stmt = $mysqli->prepare(
+            "SELECT senha, id_user AS valor FROM administradores WHERE email = ?"
+          );
+          $stmt->bind_param('s', $_SESSION['email']);
+          $stmt->execute();
+          $que = $stmt->get_result();
           $dado = $que->fetch_assoc();
             
           if($que->num_rows == 0)
