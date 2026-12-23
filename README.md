@@ -12,8 +12,7 @@ Repositório com informações e trabalhos produzidos pelos membros do Grupo de 
 - `css/` e `css sem mimify/`: Arquivos de estilo para a interface do sistema
 - `js/`: Scripts JavaScript para funcionalidades interativas
 - `php/`: Scripts PHP que compõem a lógica do sistema
-- **`Backup Repositório Gematec lite (sem imagens).zip`**: Backup do repositório sem os arquivos de imagem
-- **`Senhas Hiper importantes para o Repositório GEMATEC.rar`**: Arquivo contendo informações sensíveis (recomenda-se cuidado ao compartilhar este arquivo)
+- **`repositorio_gematec_seed.sql`**: Dump limpo do banco (estrutura + conteúdo público, sem usuários/senhas) para importar em localhost
 
 ## 🛠️ Tecnologias Utilizadas
 
@@ -29,8 +28,9 @@ Repositório com informações e trabalhos produzidos pelos membros do Grupo de 
    git clone https://github.com/Rafael-Bruno314/Repositorio-GEMATEC.git
 
 2. **Configure o ambiente e o banco de dados**:
-   - Crie um banco MySQL e importe `repositorio_gematec.sql` (phpMyAdmin: Importar).
+   - Crie um banco MySQL e importe `repositorio_gematec_seed.sql` (phpMyAdmin: Importar).
    - Copie `class/config.example.php` para `class/config.local.php` e preencha host, usuário, senha e nome do banco. Esse arquivo fica fora do Git (`.gitignore`) — é assim que o código pode ser público sem expor senhas. Alternativa: variáveis de ambiente `DB_HOST`, `DB_USER`, `DB_PASS` e `DB_NAME`.
+   - O seed não traz usuário administrador: crie o seu na tabela `administradores` após importar (exemplo comentado no topo do arquivo seed).
    - Sem `config.local.php`, o sistema usa os padrões locais (localhost/root, banco `repositorio_gematec`), que funcionam num XAMPP/WAMP recém-instalado.
    - Instale um servidor local ([XAMPP](https://www.apachefriends.org/) ou [WAMP](https://www.wampserver.com/)) com suporte a PHP
    - Mova os arquivos para a pasta do servidor:
