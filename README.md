@@ -28,7 +28,10 @@ Repositório com informações e trabalhos produzidos pelos membros do Grupo de 
    ```bash
    git clone https://github.com/Rafael-Bruno314/Repositorio-GEMATEC.git
 
-2. **Configure o ambiente**:
+2. **Configure o ambiente e o banco de dados**:
+   - Crie um banco MySQL e importe `repositorio_gematec.sql` (phpMyAdmin: Importar).
+   - Copie `class/config.example.php` para `class/config.local.php` e preencha host, usuário, senha e nome do banco. Esse arquivo fica fora do Git (`.gitignore`) — é assim que o código pode ser público sem expor senhas. Alternativa: variáveis de ambiente `DB_HOST`, `DB_USER`, `DB_PASS` e `DB_NAME`.
+   - Sem `config.local.php`, o sistema usa os padrões locais (localhost/root, banco `repositorio_gematec`), que funcionam num XAMPP/WAMP recém-instalado.
    - Instale um servidor local ([XAMPP](https://www.apachefriends.org/) ou [WAMP](https://www.wampserver.com/)) com suporte a PHP
    - Mova os arquivos para a pasta do servidor:
      ```plaintext

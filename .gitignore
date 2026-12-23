@@ -1,0 +1,12 @@
+# Configuração local com segredos (copie de class/config.example.php)
+class/config.local.php
+# Backups e arquivos compactados não devem ser versionados
+*.rar
+*.zip
+# Dumps de banco gerados localmente
+*.sql.bak
+backup*.sql
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+.vscode/
